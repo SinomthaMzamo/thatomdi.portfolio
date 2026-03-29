@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Thato Sibulele Mdi | MSc in Medicine · UCT</title>
+<link rel="apple-touch-icon" sizes="180x180" href="public/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="public/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="public/favicon-16x16.png">
+<link rel="manifest" href="public/site.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:#fff;font-family:'DM Sans',sans-serif}
+  ::selection{background:#C8102E;color:#fff}
+  ::-webkit-scrollbar{width:4px}
+  ::-webkit-scrollbar-thumb{background:#C8102E;border-radius:2px}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+  @media(max-width:768px){.desktop-nav{display:none!important}.hamburger{display:flex!important}.fab-cv{display:flex!important}}
+  @media(max-width:900px){.about-grid{grid-template-columns:1fr!important;gap:40px!important}}
+  @media(max-width:700px){.exp-grid{grid-template-columns:1fr!important}.awards-grid{grid-template-columns:1fr!important}.hero-stats{gap:20px!important;flex-wrap:wrap}}
+  @media(max-width:600px){.timeline-line{left:12px!important}.timeline-container{padding-left:36px!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+/* ── Inline SVG icons ───────────────────────────────────────────────────── */
+const SvgIcon = ({ children, size = 18, color = "currentColor" }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
+    stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    {children}
+  </svg>
+);
+const Mail = ({ size, color }) => <SvgIcon size={size} color={color}><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></SvgIcon>;
+const Phone = ({ size, color }) => <SvgIcon size={size} color={color}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.54 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.71a16 16 0 0 0 8.07 8.07l.88-1.8a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.02z"/></SvgIcon>;
+const MapPin = ({ size, color }) => <SvgIcon size={size} color={color}><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></SvgIcon>;
+const Linkedin = ({ size, color }) => <SvgIcon size={size} color={color}><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></SvgIcon>;
+const Trophy = ({ size, color }) => <SvgIcon size={size} color={color}><polyline points="8 21 12 21 16 21"/><line x1="12" y1="17" x2="12" y2="21"/><path d="M5 5H3a1 1 0 0 0-1 1v2c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V6a1 1 0 0 0-1-1h-2"/><path d="M5 5V3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v10"/></SvgIcon>;
+const Flask = ({ size, color }) => <SvgIcon size={size} color={color}><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></SvgIcon>;
+const Users = ({ size, color }) => <SvgIcon size={size} color={color}><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></SvgIcon>;
+const Monitor = ({ size, color }) => <SvgIcon size={size} color={color}><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></SvgIcon>;
+const Globe = ({ size, color }) => <SvgIcon size={size} color={color}><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></SvgIcon>;
+const Home = ({ size, color }) => <SvgIcon size={size} color={color}><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></SvgIcon>;
+const Flower = ({ size, color }) => <SvgIcon size={size} color={color}><circle cx="12" cy="12" r="3"/><path d="M12 2a4 4 0 0 1 4 4c0 1.5-.8 2.8-2 3.46V12"/><path d="M12 2a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.46V12"/><path d="M12 22a4 4 0 0 0 4-4c0-1.5-.8-2.8-2-3.46V12"/><path d="M12 22a4 4 0 0 1-4-4c0-1.5.8-2.8 2-3.46V12"/><path d="M2 12a4 4 0 0 0 4 4c1.5 0 2.8-.8 3.46-2H12"/><path d="M2 12a4 4 0 0 1 4-4c1.5 0 2.8.8 3.46 2H12"/><path d="M22 12a4 4 0 0 1-4 4c-1.5 0-2.8-.8-3.46-2H12"/><path d="M22 12a4 4 0 0 0-4-4c-1.5 0-2.8.8-3.46 2H12"/></SvgIcon>;
+const Leaf = ({ size, color }) => <SvgIcon size={size} color={color}><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></SvgIcon>;
+const BookOpen = ({ size, color }) => <SvgIcon size={size} color={color}><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></SvgIcon>;
+
+/* ── Colors ─────────────────────────────────────────────────────────────── */
+const C = {
+  red:"#C8102E", redDark:"#9B0D23", redLight:"#E8304A",
+  white:"#FFFFFF", off:"#F8F4F4", gray:"#6B7280",
+  dark:"#1A1A1A", light:"#F3F4F6",
+};
+
+/* ── useInView ──────────────────────────────────────────────────────────── */
+function useInView(threshold=0.1){
+  const ref=useRef(null);
+  const [inView,setInView]=useState(false);
+  useEffect(()=>{
+    const obs=new IntersectionObserver(([e])=>{if(e.isIntersecting)setInView(true);},{threshold});
+    if(ref.current)obs.observe(ref.current);
+    return()=>obs.disconnect();
+  },[]);
+  return[ref,inView];
+}
+
+function FadeIn({children,delay=0,direction="up",className=""}){
+  const[ref,inView]=useInView();
+  const t={up:"translateY(40px)",down:"translateY(-40px)",left:"translateX(-40px)",right:"translateX(40px)"};
+  return(
+    <div ref={ref} className={className} style={{
+      opacity:inView?1:0,
+      transform:inView?"none":t[direction],
+      transition:`opacity 0.7s ease ${delay}s,transform 0.7s ease ${delay}s`,
+    }}>{children}</div>
+  );
+}
+
+/* ── STATS / TL;DR ──────────────────────────────────────────────────────── */
+function useCountUp(target, inView, duration=1600){
+  const [val, setVal] = useState(0);
+  useEffect(()=>{
+    if(!inView){ setVal(0); return; }
+    let start=null;
+    const step=ts=>{
+      if(!start) start=ts;
+      const p=Math.min((ts-start)/duration,1);
+      const ease=1-Math.pow(1-p,3);
+      setVal(Math.round(ease*target));
+      if(p<1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  },[inView,target]);
+  return val;
+}
+
+function StatNum({value, suffix="", duration=1500}){
+  const [ref,inView]=useInView(0.3);
+  const n=useCountUp(value,inView,duration);
+  return(
+    <span ref={ref} style={{fontFamily:"'Playfair Display',serif",fontSize:"clamp(36px,5vw,56px)",fontWeight:900,color:C.red,lineHeight:1}}>
+      {n}{suffix}
+    </span>
+  );
+}
+
+function Stats(){
+  const tags=["UCT MSc","BMedSc Hons","Golden Key","Genetics","WES","Cardiology","Zebrafish","FELASA"];
+  const stats=[
+    {value:6, suffix:"+", label:"Years of Study",    sub:"UFS · UCT · Mitchell House"},
+    {value:3, suffix:"",  label:"Universities",       sub:"Mitchell House → UFS → UCT"},
+    {value:7, suffix:"+", label:"Scholarships",       sub:"R445k+ in academic funding"},
+    {value:14,suffix:"",  label:"Certificates",       sub:"Awards, leadership & research"},
+    {value:5, suffix:"",  label:"Languages",          sub:"Tswana · Xhosa · English + 2"},
+    {value:12,suffix:"+", label:"Lab Techniques",     sub:"Molecular biology & bioinformatics"},
+  ];
+  return(
+    <section id="stats" style={{padding:"80px 5% 96px", background:`linear-gradient(160deg,${C.dark} 0%,#1a0008 100%)`, position:"relative", overflow:"hidden"}}>
+      <div style={{position:"absolute",top:"-20%",right:"-8%",width:520,height:520,borderRadius:"50%",border:"1px solid rgba(200,16,46,0.10)",pointerEvents:"none"}}/>
+      <div style={{position:"absolute",top:"-10%",right:"2%",width:320,height:320,borderRadius:"50%",border:"1px solid rgba(200,16,46,0.08)",pointerEvents:"none"}}/>
+      <div style={{position:"absolute",bottom:"-15%",left:"-5%",width:380,height:380,borderRadius:"50%",border:"1px solid rgba(200,16,46,0.07)",pointerEvents:"none"}}/>
+
+      <div style={{maxWidth:1100,margin:"0 auto"}}>
+        <FadeIn>
+          <div style={{textAlign:"center",marginBottom:60}}>
+            <div style={{display:"inline-flex",alignItems:"center",gap:8,background:"rgba(200,16,46,0.12)",border:"1px solid rgba(200,16,46,0.30)",borderRadius:50,padding:"5px 16px",marginBottom:18}}>
+              <span style={{fontFamily:"'DM Sans',sans-serif",fontSize:11,color:C.red,fontWeight:700,letterSpacing:2,textTransform:"uppercase"}}>At a Glance · TL;DR</span>
+            </div>
+            <h2 style={{fontFamily:"'Playfair Display',serif",fontSize:"clamp(26px,4vw,40px)",fontWeight:700,color:C.white,lineHeight:1.2}}>
+              Thato S. N. J. Mdi
+            </h2>
+            <p style={{fontFamily:"'DM Sans',sans-serif",fontSize:13,color:"rgba(255,255,255,0.45)",letterSpacing:2.5,textTransform:"uppercase",marginTop:8,fontWeight:600}}>Cardiovascular Genetics</p>
+          </div>
+        </FadeIn>
+
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(160px,1fr))",gap:2,marginBottom:52,background:"rgba(255,255,255,0.04)",borderRadius:16,overflow:"hidden",border:"1px solid rgba(255,255,255,0.06)"}}>
+          {stats.map(({value,suffix,label,sub},i)=>(
+            <FadeIn key={label} delay={i*0.07}>
+              <div style={{padding:"32px 24px",textAlign:"center",borderRight:i<stats.length-1?"1px solid rgba(255,255,255,0.06)":"none",transition:"background 0.3s"}}
+                onMouseEnter={e=>e.currentTarget.style.background="rgba(200,16,46,0.08)"}
+                onMouseLeave={e=>e.currentTarget.style.background="transparent"}>
+                <StatNum value={value} suffix={suffix}/>
+                <div style={{fontFamily:"'DM Sans',sans-serif",fontSize:13,fontWeight:700,color:"rgba(255,255,255,0.90)",marginTop:8,marginBottom:4}}>{label}</div>
+                <div style={{fontFamily:"'DM Sans',sans-serif",fontSize:11,color:"rgba(255,255,255,0.35)",lineHeight:1.4}}>{sub}</div>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+
+        <FadeIn delay={0.15}>
+          <div style={{background:"rgba(255,255,255,0.04)",border:"1px solid rgba(255,255,255,0.08)",borderRadius:20,padding:"36px 40px",display:"grid",gridTemplateColumns:"auto 1fr",gap:"0 40px",alignItems:"center"}}
+            className="stats-card">
+            <div style={{flexShrink:0}}>
+              <div style={{width:88,height:88,borderRadius:"50%",background:`linear-gradient(135deg,${C.red},${C.redDark})`,display:"flex",alignItems:"center",justifyContent:"center",boxShadow:`0 0 0 4px rgba(200,16,46,0.20), 0 0 0 8px rgba(200,16,46,0.08)`}}>
+                <span style={{fontFamily:"'Playfair Display',serif",fontSize:28,fontWeight:700,color:C.white,letterSpacing:-1}}>TM</span>
+              </div>
+            </div>
+            <div>
+              <div style={{display:"flex",flexWrap:"wrap",gap:8}}>
+                {tags.map((t,i)=>{
+                  const accent=i<3;
+                  return(
+                    <span key={t} style={{
+                      fontFamily:"'DM Sans',sans-serif",fontSize:12,fontWeight:600,
+                      color:accent?C.red:"rgba(255,255,255,0.65)",
+                      background:accent?`${C.red}18`:"rgba(255,255,255,0.06)",
+                      border:`1px solid ${accent?C.red+"40":"rgba(255,255,255,0.10)"}`,
+                      padding:"6px 14px",borderRadius:50,
+                      transition:"all 0.2s",cursor:"default",
+                    }}
+                    onMouseEnter={e=>{e.currentTarget.style.background=`${C.red}30`;e.currentTarget.style.color=C.white;e.currentTarget.style.borderColor=C.red;}}
+                    onMouseLeave={e=>{e.currentTarget.style.background=accent?`${C.red}18`:"rgba(255,255,255,0.06)";e.currentTarget.style.color=accent?C.red:"rgba(255,255,255,0.65)";e.currentTarget.style.borderColor=accent?C.red+"40":"rgba(255,255,255,0.10)";}}>
+                      {t}
+                    </span>
+                  );
+                })}
+              </div>
+              <p style={{fontFamily:"'DM Sans',sans-serif",fontSize:13,color:"rgba(255,255,255,0.40)",marginTop:14,lineHeight:1.6,margin:"14px 0 0"}}>
+                Genetics researcher · Cape Heart Institute, UCT · Cape Town, South Africa
+              </p>
+            </div>
+          </div>
+        </FadeIn>
+      </div>
+
+      <style>{`
+        @media(max-width:640px){
+          .stats-card{grid-template-columns:1fr!important;text-align:center}
+          .stats-card>div:first-child{display:flex;justify-content:center;margin-bottom:20px}
+        }
+        @media(max-width:500px){
+          .stats-grid-inner > div{border-right:none!important;border-bottom:1px solid rgba(255,255,255,0.06)}
+        }
+      `}</style>
+    </section>
+  );
+}
+
+/* ── CENTRAL DOGMA ANIMATION ────────────────────────────────────────────── */
+function AnimatedDNA(){
+  const wrapRef=useRef(null);
+  const canvasRef=useRef(null);
+  useEffect(()=>{
+    const canvas=canvasRef.current,wrap=wrapRef.current;
+    if(!canvas||!wrap)return;
+    const ctx=canvas.getContext("2d");
+    let raf,startTs=null;
+    const S1=0,S2=8,S3=18,TOTAL=28;
+
+    const resize=()=>{
+      const dpr=window.devicePixelRatio||1,W=wrap.clientWidth,H=wrap.clientHeight;
+      canvas.width=W*dpr;canvas.height=H*dpr;
+      canvas.style.width=W+"px";canvas.style.height=H+"px";
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+    };
+    resize();
+    const ro=new ResizeObserver(resize);ro.observe(wrap);
+
+    const eio=x=>x<0.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+    const lerp=(a,b,t)=>a+(b-a)*t;
+    const pl=(pts,col,lw)=>{if(pts.length<2)return;ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);pts.forEach(p=>ctx.lineTo(p.x,p.y));ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.lineJoin="round";ctx.lineCap="round";ctx.stroke();};
+    const dot=(x,y,r,fill,stroke,sw)=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke&&sw){ctx.strokeStyle=stroke;ctx.lineWidth=sw;ctx.stroke();}};
+    const glow=(x,y,r,col)=>{const g=ctx.createRadialGradient(x,y,0,x,y,r*2.8);g.addColorStop(0,col.replace("1)","0.45)"));g.addColorStop(1,col.replace("1)","0)"));ctx.beginPath();ctx.arc(x,y,r*2.8,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();dot(x,y,r,col,null,0);};
+    const txt=(s,x,y,sz,col,align="center")=>{ctx.font=`600 ${sz}px 'DM Sans',sans-serif`;ctx.fillStyle=col;ctx.textAlign=align;ctx.fillText(s,x,y);};
+    const badge=(label,x,y,col)=>{const pad=6,fs=9;ctx.font=`600 ${fs}px 'DM Sans',sans-serif`;const tw=ctx.measureText(label).width;ctx.fillStyle=col.replace("1)","0.15)");ctx.beginPath();ctx.roundRect(x-tw/2-pad,y-fs,tw+pad*2,fs+pad,4);ctx.fill();ctx.strokeStyle=col.replace("1)","0.40)");ctx.lineWidth=1;ctx.stroke();ctx.fillStyle=col;ctx.textAlign="center";ctx.fillText(label,x,y);};
+
+    const scene1=(W,H,el)=>{
+      const sp=Math.min(el/(S2-S1),1),sc=el*0.55;
+      const cx=W*0.5,amp=W*0.26,freq=2.8,ST=140;
+      const fn=lerp(0.05,0.72,eio(sp)),fy=fn*H;
+      for(let i=0;i<=ST;i+=5){const n=i/ST;if(n<fn)continue;const y=n*H,x1=cx+amp*Math.sin(n*Math.PI*2*freq-sc),x2=cx-amp*Math.sin(n*Math.PI*2*freq-sc);ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.strokeStyle="rgba(200,16,46,0.18)";ctx.lineWidth=1.2;ctx.stroke();}
+      const b1=[],b2=[];for(let i=0;i<=ST;i++){const n=i/ST;if(n<fn)continue;b1.push({x:cx+amp*Math.sin(n*Math.PI*2*freq-sc),y:n*H});b2.push({x:cx-amp*Math.sin(n*Math.PI*2*freq-sc),y:n*H});}
+      pl(b1,"rgba(200,16,46,0.60)",2.5);pl(b2,"rgba(155,13,35,0.45)",2.5);
+      const pa=amp*(1+eio(sp)*1.1),a1=[],a2=[];
+      for(let i=0;i<=ST;i++){const n=i/ST;if(n>=fn)continue;const p=1-n/Math.max(fn,0.01),ex=pa*p*0.60;a1.push({x:cx+amp*Math.sin(n*Math.PI*2*freq-sc)+ex,y:n*H});a2.push({x:cx-amp*Math.sin(n*Math.PI*2*freq-sc)-ex,y:n*H});}
+      pl(a1,"rgba(200,16,46,0.55)",2.5);pl(a2,"rgba(155,13,35,0.40)",2.5);
+      if(sp>0.05){for(let k=0;k<4;k++){const sn=(el*2.2+k*1.6)%3.5;if(sn>1.2)continue;dot(cx+(k%2===0?1:-1)*sn*20,fy-sn*18,2.2,`rgba(255,200,0,${(1-sn/1.2)*0.75})`,null,0);}}
+      glow(cx,fy,11,"rgba(255,140,0,1)");txt("Helicase",cx+18,fy+4,8,"rgba(200,90,0,0.90)","left");
+      badge("① DNA — Helicase Unzipping",W*0.5,H*0.94,"rgba(200,16,46,1)");
+    };
+
+    const scene2=(W,H,el)=>{
+      const sp=Math.min((el-S2)/(S3-S2),1),sc=el*0.55;
+      const cx=W*0.5,amp=W*0.22,freq=2.8,ST=140;
+      const s1=[],s2=[];for(let i=0;i<=ST;i++){const n=i/ST;s1.push({x:cx+amp*Math.sin(n*Math.PI*2*freq-sc),y:n*H});s2.push({x:cx-amp*Math.sin(n*Math.PI*2*freq-sc),y:n*H});}
+      pl(s1,"rgba(200,16,46,0.55)",2.5);pl(s2,"rgba(155,13,35,0.22)",1.5);
+      const rp=lerp(0.03,0.90,eio(sp)),ry=rp*H,ri=Math.floor(rp*ST),rx=s1[Math.min(ri,ST)].x;
+      ["A","U","C","G"].forEach((n,k)=>{const a=el*1.4+k*(Math.PI/2),nx=rx+Math.cos(a)*22,ny=ry+Math.sin(a)*16;dot(nx,ny,4.5,"rgba(255,200,60,0.80)","rgba(200,150,0,0.80)",1);txt(n,nx,ny+3.5,6,"rgba(255,255,255,0.90)");});
+      glow(rx,ry,12,"rgba(255,110,0,1)");ctx.font="bold 7px sans-serif";ctx.fillStyle="rgba(255,255,255,0.95)";ctx.textAlign="center";ctx.fillText("RNAP",rx,ry+3);
+      const mp=[];for(let i=0;i<=ST;i++){const n=i/ST;if(n>rp)break;mp.push({x:cx+amp*1.55+Math.sin(n*Math.PI*7+el*0.8)*8,y:n*H});}
+      if(mp.length>1){pl(mp,"rgba(255,190,0,0.90)",2.8);for(let i=0;i<mp.length;i+=10)dot(mp[i].x,mp[i].y,3,"rgba(255,220,80,0.85)",null,0);const m=mp[Math.floor(mp.length*0.5)];txt("mRNA",m.x+14,m.y,8,"rgba(200,150,0,0.85)","left");}
+      badge("② Transcription — RNA Polymerase",W*0.5,H*0.94,"rgba(200,120,0,1)");
+    };
+
+    const scene3=(W,H,el)=>{
+      const sp=Math.min((el-S3)/(TOTAL-S3),1);
+      const mcy=H*0.44,mph=el*0.55,mp=[];
+      for(let i=0;i<=120;i++){const n=i/120;mp.push({x:n*W,y:mcy+7*Math.sin(n*Math.PI*9-mph)});}
+      pl(mp,"rgba(255,190,0,0.75)",2.5);for(let i=0;i<mp.length;i+=10)dot(mp[i].x,mp[i].y,2.8,"rgba(255,220,80,0.70)",null,0);
+      txt("mRNA",W*0.04,mcy-12,8,"rgba(200,150,0,0.80)","left");
+      const tc=8,cp=sp*tc,ci=Math.floor(cp),cf=cp-ci,rp=(ci+eio(cf))/tc;
+      const rx=lerp(W*0.08,W*0.82,rp),ry=mcy;
+      ctx.beginPath();ctx.ellipse(rx,ry-14,22,16,0,0,Math.PI*2);ctx.fillStyle="rgba(60,130,220,0.80)";ctx.fill();
+      ctx.beginPath();ctx.ellipse(rx,ry+12,18,11,0,0,Math.PI*2);ctx.fillStyle="rgba(40,100,180,0.65)";ctx.fill();
+      txt("Ribosome",rx,ry+28,8,"rgba(40,100,200,0.85)");
+      [-1,0,1].forEach((slot,si)=>{
+        const tx=rx+slot*18,by2=ry+30,ap=((el*0.9+si*1.1)%2.5);
+        const ty=ap<1.5?lerp(by2+45,by2+18,eio(ap/1.5)):lerp(by2+18,by2+45,eio((ap-1.5)/1.0));
+        const ac=["rgba(60,200,120,1)","rgba(80,180,255,1)","rgba(255,120,180,1)"];
+        ctx.beginPath();ctx.moveTo(tx,by2+18);ctx.lineTo(tx,ty);ctx.strokeStyle=ac[si].replace("1)","0.45)");ctx.lineWidth=1.2;ctx.stroke();
+        dot(tx,ty,5.5,ac[si].replace("1)","0.75)"),ac[si].replace("1)","0.90)"),1);
+        txt(["Ala","Gly","Val"][si],tx,ty+4,6,"rgba(255,255,255,0.90)");
+      });
+      const cc=Math.floor(sp*18),ch=[];
+      for(let k=0;k<cc;k++){const bx=rx-26-k*10+Math.cos(k*0.55)*13*0.25,by3=ry-14+Math.sin(k*0.9+el*0.25)*7;if(bx<8)break;ch.push({x:bx,y:by3});}
+      if(ch.length>1)pl(ch,"rgba(60,200,120,0.45)",1.5);ch.forEach(p=>glow(p.x,p.y,4.5,"rgba(60,200,120,1)"));
+      if(ch.length>2)txt("Protein chain",ch[Math.floor(ch.length*0.4)].x,ch[Math.floor(ch.length*0.4)].y-14,8,"rgba(40,160,90,0.80)");
+      badge("③ Translation — Ribosome → Protein",W*0.5,H*0.94,"rgba(40,130,200,1)");
+    };
+
+    const FADE=0.9;
+    const draw=ts=>{
+      if(!startTs)startTs=ts;
+      const el=((ts-startTs)/1000)%TOTAL,W=wrap.clientWidth,H=wrap.clientHeight;
+      ctx.clearRect(0,0,W,H);
+      if(el<S2){scene1(W,H,el);ctx.globalAlpha=Math.min(el/FADE,1);scene1(W,H,el);ctx.globalAlpha=1;}
+      else if(el<S3){if(el-S2<FADE){scene1(W,H,el);ctx.globalAlpha=(el-S2)/FADE;scene2(W,H,el);ctx.globalAlpha=1;}else scene2(W,H,el);}
+      else{if(el-S3<FADE){scene2(W,H,el);ctx.globalAlpha=(el-S3)/FADE;scene3(W,H,el);ctx.globalAlpha=1;}else scene3(W,H,el);}
+      const sc=el<S2?0:el<S3?1:2;
+      [0,1,2].forEach(i=>{dot(W*0.5+(i-1)*14,H*0.97,3.5,i===sc?"rgba(200,16,46,0.85)":"rgba(200,16,46,0.20)",null,0);});
+      raf=requestAnimationFrame(draw);
+    };
+    raf=requestAnimationFrame(draw);
+    return()=>{cancelAnimationFrame(raf);ro.disconnect();};
+  },[]);
+
+  return(
+    <div ref={wrapRef} style={{position:"absolute",right:0,top:0,width:"40%",height:"100%",pointerEvents:"none",overflow:"hidden"}}>
+      <canvas ref={canvasRef} style={{display:"block"}}/>
+    </div>
+  );
+}
+
+/* ── NAV ───────────────────────────────────────────────────────────────── */
+const FileDown=({size,color})=><SvgIcon size={size} color={color}><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></SvgIcon>;
+
+/* Replace with a real hosted CV URL when available */
+const CV_URL = "https://drive.google.com/file/d/1KuNOfx215TReHBr_4qFQuO_9_PrpMa9e/view?usp=sharing";
+
+function CvButton({mobile=false}){
+  const [hov,setHov]=useState(false);
+  if(mobile){
+    return(
+      <a href={CV_URL} download target="_blank" rel="noopener noreferrer"
+        style={{display:"flex",alignItems:"center",gap:10,margin:"12px 0 4px",padding:"14px 0",fontFamily:"'DM Sans',sans-serif",fontSize:15,fontWeight:700,color:C.red,background:"none",border:"none",borderBottom:"1px solid #f0f0f0",textDecoration:"none",width:"100%"}}>
+        <FileDown size={18} color={C.red}/> Download CV
+      </a>
+    );
+  }
+  return(
+    <a href={CV_URL} download target="_blank" rel="noopener noreferrer"
+      onMouseEnter={()=>setHov(true)} onMouseLeave={()=>setHov(false)}
+      style={{display:"inline-flex",alignItems:"center",gap:8,fontFamily:"'DM Sans',sans-serif",fontSize:13,fontWeight:700,color:hov?C.white:C.red,background:hov?C.red:"transparent",border:`1.5px solid ${C.red}`,borderRadius:6,padding:"8px 18px",textDecoration:"none",letterSpacing:0.3,transition:"all 0.2s",whiteSpace:"nowrap"}}>
+      <FileDown size={15} color={hov?C.white:C.red}/> Download CV
+    </a>
+  );
+}
+
+/* Floating CV button — visible only on mobile (≤768px) */
+function FloatingCvBtn(){
+  const[scrolled,setScrolled]=useState(false);
+  const[hov,setHov]=useState(false);
+  useEffect(()=>{const f=()=>setScrolled(window.scrollY>120);window.addEventListener("scroll",f);return()=>window.removeEventListener("scroll",f);},[]);
+  return(
+    <a href={CV_URL} download target="_blank" rel="noopener noreferrer"
+      onMouseEnter={()=>setHov(true)} onMouseLeave={()=>setHov(false)}
+      style={{
+        position:"fixed",bottom:24,right:20,zIndex:200,
+        display:"flex",alignItems:"center",gap:hov?8:0,
+        background:`linear-gradient(135deg,${C.red},${C.redDark})`,
+        color:C.white,borderRadius:50,
+        padding:hov?"13px 20px":"13px",
+        boxShadow:`0 6px 24px ${C.red}55`,
+        textDecoration:"none",
+        fontFamily:"'DM Sans',sans-serif",fontSize:13,fontWeight:700,
+        transition:"all 0.3s cubic-bezier(.34,1.56,.64,1)",
+        overflow:"hidden",
+        opacity:scrolled?1:0,
+        pointerEvents:scrolled?"auto":"none",
+        transform:scrolled?"translateY(0)":"translateY(16px)",
+        /* Only show on mobile */
+        display:"none",
+      }}
+      className="fab-cv">
+      <FileDown size={18} color="white"/>
+      <span style={{maxWidth:hov?100:0,overflow:"hidden",whiteSpace:"nowrap",transition:"max-width 0.3s"}}>
+        {hov?"Download CV":""}
+      </span>
+    </a>
+  );
+}
+
+function NavBar(){
+  const[scrolled,setScrolled]=useState(false);
+  const[open,setOpen]=useState(false);
+  useEffect(()=>{const f=()=>setScrolled(window.scrollY>50);window.addEventListener("scroll",f);return()=>window.removeEventListener("scroll",f);},[]);
+  const links=["About","Education","Skills","Experience","Awards","Contact"];
+  const scroll=id=>{document.getElementById(id.toLowerCase())?.scrollIntoView({behavior:"smooth"});setOpen(false);};
+  return(
+    <>
+    <nav style={{position:"fixed",top:0,width:"100%",zIndex:100,background:scrolled?"rgba(255,255,255,0.97)":"transparent",backdropFilter:scrolled?"blur(12px)":"none",boxShadow:scrolled?"0 2px 20px rgba(0,0,0,0.08)":"none",transition:"all 0.3s ease",padding:"0 5%"}}>
+      <div style={{maxWidth:1100,margin:"0 auto",display:"flex",alignItems:"center",justifyContent:"space-between",height:68}}>
+        <div style={{fontFamily:"'Playfair Display',serif",fontWeight:700,fontSize:20,color:C.red}}>Thato Mdi</div>
+        <div className="desktop-nav" style={{display:"flex",gap:28,alignItems:"center"}}>
+          {links.map(l=>(
+            <button key={l} onClick={()=>scroll(l)} style={{fontFamily:"'DM Sans',sans-serif",fontSize:14,fontWeight:500,color:C.dark,background:"none",border:"none",cursor:"pointer",letterSpacing:0.5,transition:"color 0.2s",padding:0}}
+              onMouseEnter={e=>e.target.style.color=C.red} onMouseLeave={e=>e.target.style.color=C.dark}>{l}</button>
+          ))}
+          <CvButton/>
+        </div>
+        <button onClick={()=>setOpen(!open)} className="hamburger" style={{display:"none",background:"none",border:"none",cursor:"pointer",flexDirection:"column",gap:5,padding:4}}>
+          {[0,1,2].map(i=><div key={i} style={{width:24,height:2,background:C.dark,borderRadius:2}}/>)}
+        </button>
+      </div>
+      {open&&(
+        <div style={{background:C.white,padding:"16px 5% 24px",boxShadow:"0 8px 30px rgba(0,0,0,0.12)"}}>
+          {links.map(l=><button key={l} onClick={()=>scroll(l)} style={{display:"block",width:"100%",textAlign:"left",padding:"12px 0",fontFamily:"'DM Sans',sans-serif",fontSize:15,fontWeight:500,color:C.dark,background:"none",border:"none",borderBottom:"1px solid #f0f0f0",cursor:"pointer"}}>{l}</button>)}
+          <CvButton mobile/>
+        </div>
+      )}
+    </nav>
+    <FloatingCvBtn/>
+    </>
+  );
+}
+
+/* ── HERO ──────────────────────────────────────────────────────────────── */
+function Hero(){
+  const[loaded,setLoaded]=useState(false);
+  useEffect(()=>{setTimeout(()=>setLoaded(true),100);},[]);
+  const fade=d=>({opacity:loaded?1:0,transform:loaded?"none":"translateY(40px)",transition:`all 0.8s ease ${d}s`});
+  return(
+    <section style={{minHeight:"100vh",background:`linear-gradient(150deg,${C.white} 0%,${C.off} 55%,#fde8ec 100%)`,display:"flex",alignItems:"center",position:"relative",overflow:"hidden"}}>
+      <AnimatedDNA/>
+      <div style={{position:"absolute",right:"-8%",bottom:"-8%",width:500,height:500,borderRadius:"50%",border:"2px solid rgba(200,16,46,0.09)",pointerEvents:"none"}}/>
+      <div style={{maxWidth:1100,margin:"0 auto",padding:"120px 5% 80px",width:"100%"}}>
+        <div style={fade(0.1)}>
+          <div style={{display:"inline-flex",alignItems:"center",gap:8,background:"rgba(200,16,46,0.08)",border:"1px solid rgba(200,16,46,0.25)",borderRadius:50,padding:"6px 16px",marginBottom:32}}>
+            <div style={{width:8,height:8,borderRadius:"50%",background:C.red,animation:"pulse 2s infinite"}}/>
+            <span style={{fontFamily:"'DM Sans',sans-serif",fontSize:13,color:C.red,letterSpacing:1,fontWeight:600}}>MSc in Medicine (by Dissertation) · UCT Cape Heart Institute</span>
+          </div>
+        </div>
+        <div style={fade(0.2)}>
+          <h1 style={{fontFamily:"'Playfair Display',serif",fontSize:"clamp(42px,7vw,80px)",color:C.dark,fontWeight:700,lineHeight:1.1,margin:"0 0 8px"}}>Thato</h1>
+          <h1 style={{fontFamily:"'Playfair Display',serif",fontSize:"clamp(42px,7vw,80px)",color:C.red,fontWeight:700,lineHeight:1.1,margin:"0 0 32px"}}>Sibulele Mdi</h1>
+        </div>
+        <div style={fade(0.35)}>
+          <p style={{fontFamily:"'DM Sans',sans-serif",fontSize:"clamp(15px,2vw,18px)",color:C.gray,maxWidth:520,lineHeight:1.75,marginBottom:48}}>
+            Genetics researcher specializing in cardiovascular disease, dedicated to pinpointing disease-causing variants for cardiomyopathies in South African families.
+          </p>
+          <div style={{display:"flex",gap:16,flexWrap:"wrap"}}>
+            <a href="mailto:sbumdi12@gmail.com" style={{background:C.red,color:C.white,padding:"14px 28px",borderRadius:4,textDecoration:"none",fontFamily:"'DM Sans',sans-serif",fontWeight:600,fontSize:15,letterSpacing:0.5,transition:"all 0.25s",display:"inline-flex",alignItems:"center",gap:8,boxShadow:"0 4px 20px rgba(200,16,46,0.30)"}}
+              onMouseEnter={e=>{e.currentTarget.style.background=C.redDark;e.currentTarget.style.transform="translateY(-2px)";}}
+              onMouseLeave={e=>{e.currentTarget.style.background=C.red;e.currentTarget.style.transform="none";}}>
+              <Mail size={16}/> Get in Touch
+            </a>
+            <a href="https://www.linkedin.com/in/thato-mdi/" target="_blank" rel="noopener noreferrer" style={{background:"transparent",color:C.dark,padding:"14px 28px",borderRadius:4,textDecoration:"none",fontFamily:"'DM Sans',sans-serif",fontWeight:600,fontSize:15,letterSpacing:0.5,border:"2px solid rgba(26,26,26,0.20)",transition:"all 0.25s",display:"inline-flex",alignItems:"center",gap:8}}
+              onMouseEnter={e=>{e.currentTarget.style.borderColor=C.red;e.currentTarget.style.color=C.red;e.currentTarget.style.transform="translateY(-2px)";}}
+              onMouseLeave={e=>{e.currentTarget.style.borderColor="rgba(26,26,26,0.20)";e.currentTarget.style.color=C.dark;e.currentTarget.style.transform="none";}}>
+              <Linkedin size={16}/> View Profile
+            </a>
+          </div>
+        </div>
+        <div className="hero-stats" style={{display:"flex",gap:40,marginTop:64,flexWrap:"wrap",...fade(0.6),borderTop:"1px solid rgba(200,16,46,0.12)",paddingTop:32}}>
+          {[["UCT","University of Cape Town"],["MSc in Medicine","By Dissertation Only"],["Cape Town","South Africa"]].map(([b,s])=>(
+            <div key={b}>
+              <div style={{fontFamily:"'Playfair Display',serif",fontSize:22,fontWeight:700,color:C.dark}}>{b}</div>
+              <div style={{fontFamily:"'DM Sans',sans-serif",fontSize:13,color:C.gray,marginTop:2}}>{s}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <style>{`@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}`}</style>
+    </section>
+  );
+}
+
+/* ── ABOUT ─────────────────────────────────────────────────────────────── */
+function About(){
+  return(
+    <section id="about" style={{padding:"100px 5%",background:C.white}}>
+      <div style={{maxWidth:1100,margin:"0 auto"}}>
+        <div className="about-grid" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:80,alignItems:"center"}}>
+          <FadeIn direction="left">
+            <div style={{position:"relative"}}>
+              <div style={{background:`linear-gradient(135deg,${C.red},${C.redDark})`,borderRadius:2,padding:"60px 48px",color:C.white}}>
+                <div style={{fontFamily:"'Playfair Display',serif",fontSize:48,fontWeight:700,opacity:0.15,lineHeight:1,marginBottom:16}}>"</div>
+                <p style={{fontFamily:"'DM Sans',sans-serif",fontSize:16,lineHeight:1.9,margin:0,opacity:0.95}}>
+                  I am a highly motivated and results-oriented MSc in Medicine (by dissertation) student in Cardiovascular Genetics, dedicated to uncovering disease-causing variants in South African families affected by cardiomyopathies.
+                </p>
+                <div style={{marginTop:32,paddingTop:24,borderTop:"1px solid rgba(255,255,255,0.2)"}}>
+                  <div style={{fontFamily:"'DM Sans',sans-serif",fontWeight:600,fontSize:15}}>Thato Sibulele Mdi</div>
+                  <div style={{fontFamily:"'DM Sans',sans-serif",fontSize:13,opacity:0.75,marginTop:4}}>MSc in Medicine (by Dissertation), UCT</div>
+                </div>
+              </div>
+              <div style={{position:"absolute",bottom:-20,right:-20,width:120,height:120,background:C.off,borderRadius:2,zIndex:-1}}/>
+            </div>
+          </FadeIn>
+          <FadeIn direction="right">
+            <div>
+              <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:24}}>
+                <div style={{width:40,height:3,background:C.red}}/>
+                <span style={{fontFamily:"'DM Sans',sans-serif",fontSize:13,color:C.red,fontWeight:600,letterSpacing:2,textTransform:"uppercase"}}>About Me</span>
+              </div>
+              <h2 style={{fontFamily:"'Playfair Display',serif",fontSize:"clamp(28px,4vw,42px)",fontWeight:700,color:C.dark,lineHeight:1.2,marginBottom:24}}>Genetics Researcher &amp; Community Leader</h2>
+              <p style={{fontFamily:"'DM Sans',sans-serif",fontSize:15,color:C.gray,lineHeight:1.85,marginBottom:24}}>
+                My journey in genetics began at the University of the Free State, studying Genetics and Physiology, which laid the foundation for advanced studies at UCT. My Honours project focused on finding disease-causing variants in a South African family affected with Dilated Cardiomyopathy.
+              </p>
+              <p style={{fontFamily:"'DM Sans',sans-serif",fontSize:15,color:C.gray,lineHeight:1.85,marginBottom:36}}>
+                Beyond research, I possess strong leadership and interpersonal skills developed through roles such as Head of House, School Prefect, Co-lecturer, and active participation in student leadership at both UFS and UCT.
+              </p>
+              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:20}}>
+                {[["Date of Birth","12 December 2001"],["Nationality","South African"],["Languages","Tswana, Xhosa, English, Sesotho, Afrikaans"],["Location","Observatory, Cape Town"]].map(([l,v])=>(
+                  <div key={l} style={{borderLeft:`3px solid ${C.red}`,paddingLeft:12}}>
+                    <div style={{fontFamily:"'DM Sans',sans-serif",fontSize:11,color:C.red,fontWeight:600,letterSpacing:1,textTransform:"uppercase",marginBottom:4}}>{l}</div>
+                    <div style={{fontFamily:"'DM Sans',sans-serif",fontSize:14,color:C.dark,fontWeight:500}}>{v}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </FadeIn>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── EDUCATION ─────────────────────────────────────────────────────────── */
+function Education(){
+  const degrees=[
+    {degree:"Master of Science in Medicine",field:"By Dissertation Only · Cardiovascular Genetics",institution:"University of Cape Town · Cape Heart Institute",years:"2025 – 2026",thesis:"Pinpointing Causative Variants for Cardiomyopathies in South African Families",courses:["FELASA Lab Animal Ethics","Research Integrity: Human Participants (M4)","Research Integrity: Data Management (M5)","Cardiac Point of Care Ultrasound"]},
+    {degree:"Bachelor of Medical Science (Honours)",field:"Human Genetics",institution:"University of Cape Town",years:"2024",thesis:"Finding the Disease-Causing Variants in a South African Family with Dilated Cardiomyopathy",courses:["Genetic Medicine","Introduction to Genomic Data Analysis","Population Genetics","Forensic Genetics"]},
+    {degree:"Natural & Agricultural Science",field:"Occasional Studies (Undergraduate)",institution:"University of the Free State",years:"2023",thesis:null,courses:["Forensic Genetics","Genomics","Applied Genetics","Behavioural Genetics","Population & Conservation Genetics"]},
+    {degree:"Bachelor of Science",field:"Genetics and Physiology",institution:"University of the Free State",years:"2020 – 2022",thesis:null,courses:["Genomics","Behavioural Genetics","Population & Conservation Genetics","Advances in Genetics","Basic & Applied Exercise Physiology","Homeostasis of Fluids & Gases","Neuroscience"]},
+    {degree:"Matric – IEB National Senior Certificate",field:"Top 5 Matriculant · Academic Order of Merit 3rd Place",institution:"Mitchell House College",years:"2019",thesis:null,courses:["English (78%)","Afrikaans (82%)","Mathematics (73%)","Life Sciences (78%)","Physical Sciences (65%)","Accounting (66%)"]},
+  ];
+  return(
+    <section id="education" style={{padding:"100px 5%",background:C.off}}>
+      <div style={{maxWidth:1100,margin:"0 auto"}}>
+        <FadeIn>
+          <div style={{textAlign:"center",marginBottom:64}}>
+            <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:12,marginBottom:16}}>
+              <div style={{width:40,height:3,background:C.red}}/><span style={{fontFamily:"'DM Sans',sans-serif",fontSize:13,color:C.red,fontWeight:600,letterSpacing:2,textTransform:"uppercase"}}>Academic Journey</span><div style={{width:40,height:3,background:C.red}}/>
+            </div>
+            <h2 style={{fontFamily:"'Playfair Display',serif",fontSize:"clamp(28px,4vw,42px)",fontWeight:700,color:C.dark}}>Education</h2>
+          </div>
+        </FadeIn>
+        <div style={{position:"relative"}}>
+          <div className="timeline-line" style={{position:"absolute",left:20,top:0,bottom:0,width:2,background:`linear-gradient(to bottom,${C.red},transparent)`}}/>
+          <div className="timeline-container" style={{paddingLeft:60}}>
+            {degrees.map((d,i)=>(
+              <FadeIn key={i} delay={i*0.1} direction="left">
+                <div style={{position:"relative",marginBottom:32,background:C.white,borderRadius:4,padding:"32px 36px",boxShadow:"0 4px 24px rgba(0,0,0,0.06)",borderLeft:`4px solid ${i===0?C.red:"#e5e7eb"}`,transition:"border-color 0.3s,box-shadow 0.3s"}}
+                  onMouseEnter={e=>{e.currentTarget.style.borderLeftColor=C.red;e.currentTarget.style.boxShadow="0 8px 40px rgba(200,16,46,0.12)";}}
+                  onMouseLeave={e=>{e.currentTarget.style.borderLeftColor=i===0?C.red:"#e5e7eb";e.currentTarget.style.boxShadow="0 4px 24px rgba(0,0,0,0.06)";}}>
+                  <div style={{position:"absolute",left:-52,top:36,width:16,height:16,borderRadius:"50%",background:i===0?C.red:C.white,border:`3px solid ${C.red}`}}/>
+                  <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",flexWrap:"wrap",gap:12,marginBottom:12}}>
+                    <div>
+                      <h3 style={{fontFamily:"'Playfair Display',serif",fontSize:20,fontWeight:700,color:C.dark,margin:0}}>{d.degree}</h3>
+                      {d.field&&<div style={{fontFamily:"'DM Sans',sans-serif",fontSize:15,color:C.red,fontWeight:600,marginTop:4}}>{d.field}</div>}
+                    </div>
+                    <span style={{background:`linear-gradient(135deg,${C.red},${C.redDark})`,color:C.white,padding:"4px 14px",borderRadius:20,fontSize:13,fontFamily:"'DM Sans',sans-serif",fontWeight:600,whiteSpace:"nowrap"}}>{d.years}</span>
+                  </div>
+                  <div style={{fontFamily:"'DM Sans',sans-serif",fontSize:14,color:C.gray,marginBottom:12,display:"flex",alignItems:"center",gap:6}}>
+                    <span style={{color:C.red}}>◆</span>{d.institution}
+                  </div>
+                  {d.thesis&&<div style={{background:C.off,borderRadius:4,padding:"12px 16px",fontFamily:"'DM Sans',sans-serif",fontSize:14,color:C.dark,fontStyle:"italic",marginBottom:16,borderLeft:`3px solid ${C.red}`}}>Thesis: "{d.thesis}"</div>}
+                  <div style={{display:"flex",flexWrap:"wrap",gap:8}}>
+                    {d.courses.map(c=><span key={c} style={{background:C.light,color:C.gray,padding:"4px 12px",borderRadius:20,fontSize:12,fontFamily:"'DM Sans',sans-serif",fontWeight:500}}>{c}</span>)}
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── SKILLS ────────────────────────────────────────────────────────────── */
+const TableIcon=({size,color})=><SvgIcon size={size} color={color}><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></SvgIcon>;
+const ChipIcon=({size,color})=><SvgIcon size={size} color={color}><rect x="9" y="9" width="6" height="6"/><path d="M15 9V4M9 9V4M9 15v5M15 15v5M20 9h-5M20 15h-5M4 9h5M4 15h5"/></SvgIcon>;
+
+function SkillCard({icon,title,tags,delay,accent=false}){
+  return(
+    <FadeIn delay={delay}>
+      <div style={{background:C.white,borderRadius:16,padding:"28px 26px",border:`1px solid ${accent?C.red+"30":"#eaeaea"}`,boxShadow:accent?`0 4px 24px ${C.red}18`:"0 2px 16px rgba(0,0,0,0.05)",height:"100%",transition:"all 0.3s",position:"relative",overflow:"hidden"}}
+        onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-4px)";e.currentTarget.style.boxShadow=`0 16px 48px ${C.red}20`;e.currentTarget.style.borderColor=C.red+"50";}}
+        onMouseLeave={e=>{e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow=accent?`0 4px 24px ${C.red}18`:"0 2px 16px rgba(0,0,0,0.05)";e.currentTarget.style.borderColor=accent?C.red+"30":"#eaeaea";}}>
+        <div style={{width:52,height:52,borderRadius:14,background:`${C.red}12`,display:"flex",alignItems:"center",justifyContent:"center",marginBottom:18}}>
+          {icon}
+        </div>
+        <h3 style={{fontFamily:"'DM Sans',sans-serif",fontSize:16,fontWeight:700,color:C.dark,margin:"0 0 16px",letterSpacing:-0.2}}>{title}</h3>
+        <div style={{display:"flex",flexWrap:"wrap",gap:8}}>
+          {tags.map(t=>(
+            <span key={t} style={{fontFamily:"'DM Sans',sans-serif",fontSize:12,fontWeight:500,color:"#555",background:"#f4f4f4",border:"1px solid #e8e8e8",padding:"5px 12px",borderRadius:20,lineHeight:1.4}}>{t}</span>
+          ))}
+        </div>
+      </div>
+    </FadeIn>
+  );
+}
+
+function Skills(){
+  const skillCards=[
+    {
+      icon:<TableIcon size={24} color={C.red}/>,
+      title:"Molecular Biology",
+      tags:["DNA Extraction","PCR","Gel Electrophoresis","RFLP","Sanger Sequencing","HRM Analysis","Nanodrop"],
+    },
+    {
+      icon:<Monitor size={24} color={C.red}/>,
+      title:"Bioinformatics",
+      tags:["WES Filtration","Variant Interpretation","AlamutVisualPlus","Ensembl VEP","UCT HPC Cluster"],
+    },
+    {
+      icon:<Flower size={24} color={C.red}/>,
+      title:"Animal Research",
+      tags:["Zebrafish Husbandry","Lab Animal Ethics","Cardiac POCUS"],
+    },
+    {
+      icon:<Users size={24} color={C.red}/>,
+      title:"Leadership & Outreach",
+      tags:["Student Leadership","Team Building","Community Service","Teaching","Marketing"],
+    },
+    {
+      icon:<ChipIcon size={24} color={C.red}/>,
+      title:"Software",
+      tags:["Microsoft Word","PowerPoint","Excel","Canva"],
+    },
+  ];
+
+  const languages=[
+    {lang:"Tswana",level:"Native",pct:95},
+    {lang:"Xhosa",level:"Native",pct:95},
+    {lang:"English",level:"Fluent",pct:85},
+    {lang:"Sesotho",level:"Proficient",pct:70},
+    {lang:"Afrikaans",level:"Proficient",pct:70},
+  ];
+
+  return(
+    <section id="skills" style={{padding:"100px 5%",background:C.off}}>
+      <div style={{maxWidth:1100,margin:"0 auto"}}>
+        <FadeIn>
+          <div style={{textAlign:"center",marginBottom:64}}>
+            <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:12,marginBottom:16}}>
+              <div style={{width:40,height:3,background:C.red}}/><span style={{fontFamily:"'DM Sans',sans-serif",fontSize:13,color:C.red,fontWeight:600,letterSpacing:2,textTransform:"uppercase"}}>Expertise</span><div style={{width:40,height:3,background:C.red}}/>
+            </div>
+            <h2 style={{fontFamily:"'Playfair Display',serif",fontSize:"clamp(28px,4vw,42px)",fontWeight:700,color:C.dark}}>Skills &amp; Techniques</h2>
+          </div>
+        </FadeIn>
+
+        {/* Card grid — 2 cols, last card spans to fill */}
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(300px,1fr))",gap:20,marginBottom:20}}>
+          {skillCards.map((c,i)=>(
+            <SkillCard key={c.title} icon={c.icon} title={c.title} tags={c.tags} delay={i*0.07}/>
+          ))}
+        </div>
+
+        {/* Languages — full-width card with horizontal bars */}
+        <FadeIn delay={0.35}>
+          <div style={{background:C.white,borderRadius:16,padding:"32px 36px",border:`1px solid #eaeaea`,boxShadow:"0 2px 16px rgba(0,0,0,0.05)",display:"grid",gridTemplateColumns:"auto 1fr",gap:"0 40px",alignItems:"center"}}>
+            <div style={{display:"flex",alignItems:"center",gap:14,paddingRight:40,borderRight:`2px solid ${C.red}20`}}>
+              <div style={{width:52,height:52,borderRadius:14,background:`${C.red}12`,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
+                <Globe size={24} color={C.red}/>
+              </div>
+              <h3 style={{fontFamily:"'DM Sans',sans-serif",fontSize:16,fontWeight:700,color:C.dark,margin:0,whiteSpace:"nowrap"}}>Languages</h3>
+            </div>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(180px,1fr))",gap:"14px 32px"}}>
+              {languages.map(({lang,level,pct})=>(
+                <div key={lang}>
+                  <div style={{display:"flex",justifyContent:"space-between",marginBottom:5}}>
+                    <span style={{fontFamily:"'DM Sans',sans-serif",fontSize:13,fontWeight:600,color:C.dark}}>{lang}</span>
+                    <span style={{fontFamily:"'DM Sans',sans-serif",fontSize:11,color:C.gray,fontWeight:500}}>{level}</span>
+                  </div>
+                  <div style={{height:5,background:"#eee",borderRadius:3,overflow:"hidden"}}>
+                    <div style={{height:"100%",width:`${pct}%`,background:`linear-gradient(90deg,${C.red},${C.redLight})`,borderRadius:3}}/>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </FadeIn>
+      </div>
+    </section>
+  );
+}
+
+/* ── EXPERIENCE ────────────────────────────────────────────────────────── */
+function Experience(){
+  const jobs=[
+    {title:"Co-lecturer, Practical Demonstrator & Tutor",org:"Cape Heart Institute, University of Cape Town",period:"2025 – 2026",desc:"Teaching Cardiovascular Genetics to Molecular Medicine undergraduates (IBS3020W) and BSc Physiology & Anatomy students (HUB2021S). Covering restriction enzymes, DNA/RNA genetics, and cardiovascular genetics blocks in 2025 and 2026.",Icon:Flask},
+    {title:"Kitchen Representative & Fire Marshal",org:"Obz Square, Cape Town",period:"2026",desc:"Managing shared cooking spaces: ensuring cleanliness, adherence to kitchen rules, and reporting maintenance issues. Serving as fire marshal — maintaining clear exit routes, conducting roll calls, and assisting with building evacuations during drills.",Icon:Home},
+    {title:"Invigilator",org:"University of Cape Town · Mathematics Department",period:"2025",desc:"Invigilation of undergraduate examinations within the Mathematics Department, upholding academic integrity and ensuring a fair, secure testing environment.",Icon:BookOpen},
+    {title:"Flower Delivery Driver",org:"Petal and Post, Cape Town",period:"2025 – Present",desc:"Ensuring timely and safe delivery of floral arrangements across Cape Town. Driving planned routes accounting for traffic and customer preferences, providing exceptional customer service, and maintaining accurate delivery records.",Icon:Flower},
+    {title:"RC ACT & Environmental Affairs",org:"Outeniqua Residence, UFS",period:"2021 – 2022",desc:"Encouraged student community interaction, learning, and development programs. Mediated initiatives promoting community development and social cohesion. Led environmental awareness campaigns promoting conservation habits like recycling and saving water.",Icon:Leaf},
+  ];
+  return(
+    <section id="experience" style={{padding:"100px 5%",background:C.white}}>
+      <div style={{maxWidth:1100,margin:"0 auto"}}>
+        <FadeIn>
+          <div style={{textAlign:"center",marginBottom:64}}>
+            <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:12,marginBottom:16}}>
+              <div style={{width:40,height:3,background:C.red}}/><span style={{fontFamily:"'DM Sans',sans-serif",fontSize:13,color:C.red,fontWeight:600,letterSpacing:2,textTransform:"uppercase"}}>Work History</span><div style={{width:40,height:3,background:C.red}}/>
+            </div>
+            <h2 style={{fontFamily:"'Playfair Display',serif",fontSize:"clamp(28px,4vw,42px)",fontWeight:700,color:C.dark}}>Experience</h2>
+          </div>
+        </FadeIn>
+        <div className="exp-grid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:32}}>
+          {jobs.map(({title,org,period,desc,Icon},i)=>(
+            <FadeIn key={i} delay={i*0.12}>
+              <div style={{background:C.off,borderRadius:4,padding:"36px 32px",position:"relative",overflow:"hidden",height:"100%",transition:"transform 0.3s,box-shadow 0.3s"}}
+                onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-6px)";e.currentTarget.style.boxShadow="0 20px 60px rgba(200,16,46,0.15)";}}
+                onMouseLeave={e=>{e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="none";}}>
+                <div style={{position:"absolute",top:0,left:0,right:0,height:4,background:`linear-gradient(90deg,${C.red},${C.redLight})`}}/>
+                <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:16}}>
+                  <div style={{width:48,height:48,borderRadius:12,background:`linear-gradient(135deg,${C.red}20,${C.red}40)`,display:"flex",alignItems:"center",justifyContent:"center"}}><Icon size={22} color={C.red}/></div>
+                  <span style={{fontFamily:"'DM Sans',sans-serif",fontSize:13,fontWeight:600,color:C.red,background:`${C.red}15`,padding:"4px 12px",borderRadius:20}}>{period}</span>
+                </div>
+                <h3 style={{fontFamily:"'Playfair Display',serif",fontSize:20,fontWeight:700,color:C.dark,margin:"0 0 6px"}}>{title}</h3>
+                <div style={{fontFamily:"'DM Sans',sans-serif",fontSize:13,color:C.red,fontWeight:600,marginBottom:16}}>{org}</div>
+                <p style={{fontFamily:"'DM Sans',sans-serif",fontSize:14,color:C.gray,lineHeight:1.8,margin:0}}>{desc}</p>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── AWARDS ────────────────────────────────────────────────────────────── */
+const Download=({size,color})=><SvgIcon size={size} color={color}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></SvgIcon>;
+const Eye=({size,color})=><SvgIcon size={size} color={color}><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></SvgIcon>;
+const X=({size,color})=><SvgIcon size={size} color={color}><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></SvgIcon>;
+const ExternalLink=({size,color})=><SvgIcon size={size} color={color}><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></SvgIcon>;
+
+function CertPreviewModal({cert,onClose}){
+  if(!cert)return null;
+  return(
+    <div onClick={onClose} style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.72)",zIndex:1000,display:"flex",alignItems:"center",justifyContent:"center",padding:20,backdropFilter:"blur(6px)"}}>
+      <div onClick={e=>e.stopPropagation()} style={{background:C.white,borderRadius:16,maxWidth:620,width:"100%",overflow:"hidden",boxShadow:"0 32px 80px rgba(0,0,0,0.40)"}}>
+        {/* Modal header */}
+        <div style={{background:`linear-gradient(135deg,${C.red},${C.redDark})`,padding:"20px 24px",display:"flex",justifyContent:"space-between",alignItems:"flex-start"}}>
+          <div style={{flex:1,paddingRight:16}}>
+            <div style={{fontFamily:"'DM Sans',sans-serif",fontSize:11,color:"rgba(255,255,255,0.7)",fontWeight:600,letterSpacing:1.5,textTransform:"uppercase",marginBottom:6}}>Certificate Preview</div>
+            <div style={{fontFamily:"'Playfair Display',serif",fontSize:18,fontWeight:700,color:C.white,lineHeight:1.3}}>{cert.title}</div>
+            <div style={{fontFamily:"'DM Sans',sans-serif",fontSize:13,color:"rgba(255,255,255,0.8)",marginTop:4}}>{cert.org} · {cert.year}</div>
+          </div>
+          <button onClick={onClose} style={{background:"rgba(255,255,255,0.15)",border:"none",borderRadius:8,width:36,height:36,display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",flexShrink:0}}>
+            <X size={18} color="white"/>
+          </button>
+        </div>
+        {/* Certificate mock — styled preview */}
+        <div style={{padding:"32px 40px",background:"#fdfcfc",borderBottom:`1px solid #f0f0f0`}}>
+          <div style={{border:`2px solid ${C.red}30`,borderRadius:8,padding:"32px 36px",background:"linear-gradient(145deg,#fff 0%,#fef5f7 100%)",position:"relative",overflow:"hidden"}}>
+            <div style={{position:"absolute",top:0,left:0,right:0,height:5,background:`linear-gradient(90deg,${C.red},${C.redDark})`}}/>
+            <div style={{position:"absolute",top:16,right:16,opacity:0.05,transform:"rotate(-15deg)",fontSize:80,lineHeight:1}}>🏆</div>
+            <div style={{textAlign:"center",marginBottom:20}}>
+              <div style={{fontFamily:"'DM Sans',sans-serif",fontSize:10,letterSpacing:3,textTransform:"uppercase",color:C.red,fontWeight:700,marginBottom:10}}>Certificate of Achievement</div>
+              <div style={{fontFamily:"'Playfair Display',serif",fontSize:20,fontWeight:700,color:C.dark,lineHeight:1.4,marginBottom:8}}>{cert.title}</div>
+              <div style={{width:40,height:2,background:C.red,margin:"0 auto 16px"}}/>
+              <div style={{fontFamily:"'DM Sans',sans-serif",fontSize:13,color:C.gray,lineHeight:1.7,maxWidth:400,margin:"0 auto"}}>{cert.detail}</div>
+            </div>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",marginTop:24,paddingTop:20,borderTop:`1px solid ${C.red}20`}}>
+              <div>
+                <div style={{fontFamily:"'DM Sans',sans-serif",fontSize:11,color:C.gray,marginBottom:2}}>Awarded by</div>
+                <div style={{fontFamily:"'DM Sans',sans-serif",fontSize:13,fontWeight:600,color:C.dark}}>{cert.org}</div>
+              </div>
+              <div style={{textAlign:"right"}}>
+                <div style={{fontFamily:"'DM Sans',sans-serif",fontSize:11,color:C.gray,marginBottom:2}}>Year</div>
+                <div style={{fontFamily:"'Playfair Display',serif",fontSize:18,fontWeight:700,color:C.red}}>{cert.year}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        {/* Actions */}
+        <div style={{padding:"16px 24px",display:"flex",gap:12,justifyContent:"flex-end",background:"#fafafa"}}>
+          <button onClick={onClose} style={{fontFamily:"'DM Sans',sans-serif",fontSize:14,fontWeight:600,color:C.gray,background:"none",border:`1px solid #e0e0e0`,borderRadius:8,padding:"10px 20px",cursor:"pointer"}}>Close</button>
+          {cert.pdfUrl?(
+            <a href={cert.pdfUrl} download target="_blank" rel="noopener noreferrer" style={{fontFamily:"'DM Sans',sans-serif",fontSize:14,fontWeight:600,color:C.white,background:`linear-gradient(135deg,${C.red},${C.redDark})`,border:"none",borderRadius:8,padding:"10px 20px",cursor:"pointer",textDecoration:"none",display:"flex",alignItems:"center",gap:8,boxShadow:`0 4px 16px ${C.red}40`}}>
+              <Download size={15} color="white"/> Download PDF
+            </a>
+          ):(
+            <button style={{fontFamily:"'DM Sans',sans-serif",fontSize:14,fontWeight:600,color:"#999",background:"#f0f0f0",border:"none",borderRadius:8,padding:"10px 20px",cursor:"not-allowed"}} disabled>PDF not attached</button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Awards(){
+  const[previewCert,setPreviewCert]=useState(null);
+  /* pdfUrl: replace the placeholder "#" string with a real hosted PDF URL when available */
+  const awards=[
+    {
+      title:"FELASA Lab Animal Science Certificate",
+      org:"UCT Faculty of Health Sciences",
+      year:"2025",
+      detail:"FELASA Accredited Introductory Course in Laboratory Animal Science (069/19F) — Functions A & C covering Mouse and Rat. Signed by Prof. Sharon Prince & Dr Tapiwa Makwavarara. 20 Oct – 21 Nov 2025, UCT.",
+      pdfUrl:"https://drive.google.com/file/d/1D99XC89ccm1bhDNPbtO9r1ONCauyw_RU/view?usp=sharing"
+    },
+    {
+      title:"Cardiac POCUS Course — Certificate of Attendance",
+      org:"Cape Heart Institute, UCT",
+      year:"2026",
+      detail:"Content: Cardiac POCUS Views · LV Function & Size · Cardiomyopathies · RV Assessment · Valvular Heart Disease · Pericardial Effusion & Tamponade. Signed by Prof. Bernhard Haring & Prof. Karen Sliwa. 21–22 Feb 2026.",
+      pdfUrl:"https://drive.google.com/file/d/1sPDjiyljwQcb1WORlEG9S5_O5DXAwugE/view?usp=sharing"
+    },
+    {
+      title:"Research Integrity: Human Participants (Module 4)",
+      org:"UCT Office of Research Integrity",
+      year:"2026",
+      detail:"Certificate of Completion — MDXTHA018. Research Integrity: Research Involving Human Participants (Module 4). Completed 29 January 2026, UCT.",
+      pdfUrl:"https://drive.google.com/file/d/1fHgHODsoNHRDR9MwK0XrjxsW-1tHITpf/view?usp=drive_link"
+    },
+    {
+      title:"Research Integrity: Data Management (Module 5)",
+      org:"UCT Office of Research Integrity",
+      year:"2026",
+      detail:"Certificate of Completion — MDXTHA018. Research Integrity: Managing and Sharing Human Research Data (Module 5). Completed 30 January 2026, UCT.",
+      pdfUrl:"https://drive.google.com/file/d/1hkAGBivCL1kIugQjgJTdIGyX4d_EBiky/view?usp=drive_link"
+    },
+    {
+      title:"Golden Key International Honours Society",
+      org:"University of the Free State",
+      year:"2021",
+      detail:"Member of the Golden Key International Honour Society, recognising academic excellence in the top 15% of class. Validated by UFS. Signed by Director Southern Africa & Executive Director Melissa Leitzel.",
+      pdfUrl:"https://drive.google.com/file/d/1ZXN-roOZphuK21w0zPTzIw2TZGFjh8xL/view?usp=sharing"
+    },
+    {
+      title:"Honorary Award for Student Leadership",
+      org:"Outeniqua Residence, UFS",
+      year:"2022",
+      detail:"For exceptional contribution to student leadership by serving on the Residence Committee of 2022. Signed by Pulane Malefane & Quintin Koetaan, UFS Student Affairs.",
+      pdfUrl:"https://drive.google.com/file/d/1pwFnFrdWSbKVHsD2Rt1LqFLUnnRq8zHs/view?usp=sharing"
+    },
+    {
+      title:"RC ACT & Environmental Affairs",
+      org:"Outeniqua Residence, UFS",
+      year:"2022",
+      detail:"Full-time portfolio covering Active, Civic & Teaching (ACT) — encouraging residence members to participate in student community interaction, learning, and development programs.",
+      pdfUrl:"https://drive.google.com/file/d/1pwFnFrdWSbKVHsD2Rt1LqFLUnnRq8zHs/view?usp=drive_link"
+    },
+    {
+      title:"Eco-Vehicle Sustainable Resource Skills Programme",
+      org:"UFS Kovsie ACT",
+      year:"2021–2022",
+      detail:"Certificate of Participation — developing Critical thinking, Problem solving, Written communication, Ethical reasoning & Teamwork. Signed by K. Scheepers & Dr WP Wahl.",
+      pdfUrl:"https://drive.google.com/file/d/1Y-rnSVxJBwXLHRncytAKBJkvvrKwFuh0/view?usp=sharing"
+    },
+    {
+      title:"FCOM Finance Member",
+      org:"Outeniqua Residence, UFS",
+      year:"2020",
+      detail:"Finance committee member of the Outeniqua Residence FCOM during first year at UFS.",
+      pdfUrl:null
+    },
+    {
+      title:"7th Place — Outeniqua Academics",
+      org:"UFS West College",
+      year:"2020",
+      detail:"Recognised for 7th place overall in Outeniqua Academics at UFS West College. Signed by Prime, RC Academics & Residence Head.",
+      pdfUrl:"https://drive.google.com/file/d/1UB8MQq3loY7wH2jXMoLDBlbKq01_5kgR/view?usp=sharing"
+    },
+    {
+      title:"Top 5 Matriculant",
+      org:"Mitchell House College",
+      year:"2019",
+      detail:"Graduated in the top 5 matriculants at Mitchell House College's IEB National Senior Certificate final examinations.",
+      pdfUrl:"https://drive.google.com/file/d/1X3_jpwnS7RLNtPeCziNrkugVh4oT1UAT/view?usp=drive_link"
+    },
+    {
+      title:"Academic Order of Merit — 3rd Place",
+      org:"Mitchell House College",
+      year:"2019",
+      detail:"Academic Order of Merit 3rd Place in Grade 12 Term One 2019. Signed by Mr. AWH Cook, Headmaster.",
+      pdfUrl:"https://drive.google.com/file/d/1YfeZphwPuChIRULXzQ9todTSi1DG6s-L/view?usp=sharing"
+    },
+    {
+      title:"Head of House",
+      org:"Mitchell House College",
+      year:"2019",
+      detail:"Certificate of Recognition for appointment as Head of House — the highest student leadership position. Signed by Mr. AWH Cook, Headmaster. 15 October 2018. 'Nil Cedendum.'",
+      pdfUrl:"https://drive.google.com/file/d/1qpUrU-fz4NFfvuL9Z8y9KbFrJUrSGcaE/view?usp=sharing"
+    },
+    {
+      title:"School Prefect",
+      org:"Mitchell House College",
+      year:"2019",
+      detail:"Appointed as School Prefect at Mitchell House College, pledging to serve with integrity, dignity, humility and courage. Signed by Mr. AWH Cook, Headmaster. 15 October 2018.",
+      pdfUrl:"https://drive.google.com/file/d/1sUlbHqeEslY9Rqgh_roHK17yF5p-3FmB/view?usp=sharing"
+    },
+  ];
+  const funding=[
+    {name:"Department of Medicine Scholarship",amt:"R120,000",yr:"2025 & 2026"},
+    {name:"UCT Master's GAP Funding",amt:"R8,606",yr:"2025 & 2026"},
+    {name:"UCT Council Honours Merit Award",amt:"R25,000",yr:"2024"},
+    {name:"FRC Transformation Award",amt:"R70,071",yr:"2024"},
+    {name:"Motsepe Foundation Bursary",amt:"R113,847",yr:"2022"},
+    {name:"Motsepe Foundation Bursary",amt:"R108,534",yr:"2021"},
+  ];
+  return(
+    <section id="awards" style={{padding:"100px 5%",background:C.off}}>
+      <CertPreviewModal cert={previewCert} onClose={()=>setPreviewCert(null)}/>
+      <div style={{maxWidth:1100,margin:"0 auto"}}>
+        <FadeIn>
+          <div style={{textAlign:"center",marginBottom:64}}>
+            <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:12,marginBottom:16}}>
+              <div style={{width:40,height:3,background:C.red}}/><span style={{fontFamily:"'DM Sans',sans-serif",fontSize:13,color:C.red,fontWeight:600,letterSpacing:2,textTransform:"uppercase"}}>Recognition</span><div style={{width:40,height:3,background:C.red}}/>
+            </div>
+            <h2 style={{fontFamily:"'Playfair Display',serif",fontSize:"clamp(28px,4vw,42px)",fontWeight:700,color:C.dark}}>Awards &amp; Certificates</h2>
+            <p style={{fontFamily:"'DM Sans',sans-serif",fontSize:14,color:C.gray,marginTop:12}}>Click <Eye size={13} color={C.gray}/> to preview · <Download size={13} color={C.gray}/> to download certificate</p>
+          </div>
+        </FadeIn>
+        <div className="awards-grid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(300px,1fr))",gap:16,marginBottom:64}}>
+          {awards.map((a,i)=>(
+            <FadeIn key={i} delay={i*0.04}>
+              <div style={{background:C.white,borderRadius:12,overflow:"hidden",boxShadow:"0 2px 16px rgba(0,0,0,0.05)",transition:"all 0.3s",border:"1px solid #eaeaea"}}
+                onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-3px)";e.currentTarget.style.boxShadow=`0 12px 40px ${C.red}18`;e.currentTarget.style.borderColor=C.red+"40";}}
+                onMouseLeave={e=>{e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="0 2px 16px rgba(0,0,0,0.05)";e.currentTarget.style.borderColor="#eaeaea";}}>
+                {/* Card body */}
+                <div style={{padding:"20px 20px 16px",display:"flex",gap:14,alignItems:"flex-start"}}>
+                  <div style={{width:42,height:42,borderRadius:"50%",flexShrink:0,background:`linear-gradient(135deg,${C.red},${C.redDark})`,display:"flex",alignItems:"center",justifyContent:"center"}}>
+                    <Trophy size={18} color={C.white}/>
+                  </div>
+                  <div style={{flex:1,minWidth:0}}>
+                    <h3 style={{fontFamily:"'DM Sans',sans-serif",fontSize:13,fontWeight:700,color:C.dark,margin:"0 0 3px",lineHeight:1.35}}>{a.title}</h3>
+                    <div style={{fontFamily:"'DM Sans',sans-serif",fontSize:11,color:C.gray,marginBottom:8,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{a.org}</div>
+                    <span style={{fontFamily:"'DM Sans',sans-serif",fontSize:11,fontWeight:600,color:C.red,background:`${C.red}12`,padding:"2px 10px",borderRadius:10}}>{a.year}</span>
+                  </div>
+                </div>
+                {/* Action bar */}
+                <div style={{borderTop:`1px solid #f4f4f4`,padding:"10px 16px",display:"flex",gap:8,justifyContent:"flex-end",background:"#fafafa"}}>
+                  <button onClick={()=>setPreviewCert(a)}
+                    style={{display:"flex",alignItems:"center",gap:6,fontFamily:"'DM Sans',sans-serif",fontSize:12,fontWeight:600,color:C.gray,background:"none",border:`1px solid #e0e0e0`,borderRadius:6,padding:"6px 14px",cursor:"pointer",transition:"all 0.2s"}}
+                    onMouseEnter={e=>{e.currentTarget.style.borderColor=C.red;e.currentTarget.style.color=C.red;}}
+                    onMouseLeave={e=>{e.currentTarget.style.borderColor="#e0e0e0";e.currentTarget.style.color=C.gray;}}>
+                    <Eye size={13}/> Preview
+                  </button>
+                  {a.pdfUrl?(
+                    <a href={a.pdfUrl} download target="_blank" rel="noopener noreferrer"
+                      style={{display:"flex",alignItems:"center",gap:6,fontFamily:"'DM Sans',sans-serif",fontSize:12,fontWeight:600,color:C.white,background:`linear-gradient(135deg,${C.red},${C.redDark})`,border:"none",borderRadius:6,padding:"6px 14px",cursor:"pointer",textDecoration:"none",transition:"opacity 0.2s"}}
+                      onMouseEnter={e=>e.currentTarget.style.opacity="0.85"}
+                      onMouseLeave={e=>e.currentTarget.style.opacity="1"}>
+                      <Download size={13} color="white"/> Download
+                    </a>
+                  ):(
+                    <button disabled title="PDF not yet attached"
+                      style={{display:"flex",alignItems:"center",gap:6,fontFamily:"'DM Sans',sans-serif",fontSize:12,fontWeight:600,color:"#bbb",background:"#f0f0f0",border:"none",borderRadius:6,padding:"6px 14px",cursor:"not-allowed"}}>
+                      <Download size={13} color="#bbb"/> Download
+                    </button>
+                  )}
+                </div>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+
+        <FadeIn>
+          <h3 style={{fontFamily:"'DM Sans',sans-serif",fontSize:12,fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:C.gray,marginBottom:20}}>Educational Funding</h3>
+        </FadeIn>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(250px,1fr))",gap:16}}>
+          {funding.map((f,i)=>(
+            <FadeIn key={i} delay={i*0.07}>
+              <div style={{background:C.white,border:`1px solid ${C.light}`,borderRadius:12,padding:"20px 24px",transition:"border-color 0.3s"}}
+                onMouseEnter={e=>e.currentTarget.style.borderColor=C.red}
+                onMouseLeave={e=>e.currentTarget.style.borderColor=C.light}>
+                <div style={{fontFamily:"'DM Sans',sans-serif",fontSize:14,fontWeight:600,color:C.dark,marginBottom:8}}>{f.name}</div>
+                <div style={{fontFamily:"'Playfair Display',serif",fontSize:26,fontWeight:700,color:C.red}}>{f.amt}</div>
+                <div style={{fontFamily:"'DM Sans',sans-serif",fontSize:12,color:C.gray,marginTop:4}}>{f.yr}</div>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── CONTACT ───────────────────────────────────────────────────────────── */
+function Contact(){
+  return(
+    <section id="contact" style={{padding:"100px 5%",background:`linear-gradient(135deg,${C.red} 0%,${C.redDark} 100%)`,position:"relative",overflow:"hidden"}}>
+      <div style={{position:"absolute",right:"-5%",top:"50%",transform:"translateY(-50%)",width:400,height:400,borderRadius:"50%",border:"1px solid rgba(255,255,255,0.1)",pointerEvents:"none"}}/>
+      <div style={{position:"absolute",right:"5%",top:"50%",transform:"translateY(-50%)",width:250,height:250,borderRadius:"50%",border:"1px solid rgba(255,255,255,0.08)",pointerEvents:"none"}}/>
+      <div style={{maxWidth:800,margin:"0 auto",textAlign:"center",position:"relative",zIndex:1}}>
+        <FadeIn>
+          <div style={{fontFamily:"'DM Sans',sans-serif",fontSize:13,color:"rgba(255,255,255,0.75)",fontWeight:600,letterSpacing:2,textTransform:"uppercase",marginBottom:16}}>Let's Connect</div>
+          <h2 style={{fontFamily:"'Playfair Display',serif",fontSize:"clamp(32px,5vw,52px)",fontWeight:700,color:C.white,lineHeight:1.2,marginBottom:24}}>Open to Opportunities &amp; Collaboration</h2>
+          <p style={{fontFamily:"'DM Sans',sans-serif",fontSize:16,color:"rgba(255,255,255,0.8)",lineHeight:1.8,maxWidth:560,margin:"0 auto 48px"}}>
+            Whether you're interested in genetics research collaboration, academic opportunities, or just want to connect — I'd love to hear from you.
+          </p>
+          <div style={{display:"flex",flexWrap:"wrap",gap:16,justifyContent:"center",marginBottom:48}}>
+            {[
+              {href:"mailto:sbumdi12@gmail.com",Ic:Mail,label:"sbumdi12@gmail.com",solid:false},
+              {href:"tel:+27646827498",Ic:Phone,label:"+27 64 682 7498",solid:true},
+              {href:"https://www.linkedin.com/in/thato-mdi/",Ic:Linkedin,label:"LinkedIn",solid:false,ext:true},
+            ].map(({href,Ic,label,solid,ext})=>(
+              <a key={label} href={href} {...(ext?{target:"_blank",rel:"noopener noreferrer"}:{})} style={{display:"flex",alignItems:"center",gap:10,borderRadius:4,padding:"16px 28px",textDecoration:"none",fontFamily:"'DM Sans',sans-serif",fontSize:15,fontWeight:solid?700:600,transition:"all 0.3s",background:solid?C.white:"rgba(255,255,255,0.15)",color:solid?C.red:C.white,border:solid?"none":"1px solid rgba(255,255,255,0.3)"}}
+                onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-2px)";e.currentTarget.style.background=solid?"#f5f5f5":"rgba(255,255,255,0.25)";}}
+                onMouseLeave={e=>{e.currentTarget.style.transform="none";e.currentTarget.style.background=solid?C.white:"rgba(255,255,255,0.15)";}}>
+                <Ic size={18}/> {label}
+              </a>
+            ))}
+          </div>
+          <div style={{borderTop:"1px solid rgba(255,255,255,0.2)",paddingTop:32,fontFamily:"'DM Sans',sans-serif",fontSize:14,color:"rgba(255,255,255,0.6)",display:"flex",alignItems:"center",justifyContent:"center",gap:8}}>
+            <MapPin size={16}/> 129 Main Road (Obz Square), Observatory, Cape Town, 7935
+          </div>
+        </FadeIn>
+      </div>
+    </section>
+  );
+}
+
+function Footer(){
+  return(
+    <footer style={{background:C.dark,padding:"24px 5%",textAlign:"center"}}>
+      <p style={{fontFamily:"'DM Sans',sans-serif",fontSize:13,color:"rgba(255,255,255,0.4)",margin:0}}>
+        © 2026 Thato Sibulele Mdi · MSc in Medicine (by Dissertation) · Cape Heart Institute, UCT · Cape Town, South Africa
+      </p>
+    </footer>
+  );
+}
+
+function Portfolio(){
+  return(
+    <>
+      <NavBar/><Hero/><Stats/><About/><Education/><Skills/><Experience/><Awards/><Contact/><Footer/>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<Portfolio/>);
+</script>
+</body>
+</html>
